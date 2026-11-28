@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://cu2y73pcuxnuf"]
 
 [ext_resource type="Script" uid="uid://yrml5hry20kt" path="res://Scripts/Game/Game.cs" id="1_rdw05"]
+[ext_resource type="PackedScene" uid="uid://vdw56vnvu66d" path="res://Scenes/Objects/BackgroundRoot.tscn" id="2_gwu2e"]
 
 [node name="Game" type="Node2D" unique_id=782519285]
 script = ExtResource("1_rdw05")
+
+[node name="BackgroundRoot" parent="." unique_id=1010210599 instance=ExtResource("2_gwu2e")]
