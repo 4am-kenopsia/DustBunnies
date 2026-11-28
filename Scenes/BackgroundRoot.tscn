@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://vdw56vnvu66d"]
+
+[ext_resource type="Script" uid="uid://cjcnkfvlohrwe" path="res://Scenes/SceneBackground.cs" id="1_wq8kp"]
+
+[node name="BackgroundRoot" type="Node2D" unique_id=1010210599]
+
+[node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=1604424213]
+script = ExtResource("1_wq8kp")
+
+[node name="ButtonsRoot" type="Node2D" parent="BackgroundSprite" unique_id=2050853024]
