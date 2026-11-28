@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b5nheuvuoocns"]
+
+[ext_resource type="Texture2D" uid="uid://b1d5y2fdgq28l" path="res://lobster.jpg" id="1_0mpgu"]
+
+[node name="Node2D" type="Node2D" unique_id=1619683334]
+
+[node name="Lobster" type="Sprite2D" parent="." unique_id=744766568]
+position = Vector2(585, 314)
+texture = ExtResource("1_0mpgu")
