@@ -3,20 +3,19 @@ using System;
 
 namespace LobsterHead
 {
-    public partial class ObjectButton : Node2D
+    public partial class ClueButton : Node2D
     {
         [Signal]
         public delegate void OnPressedEventHandler();
 
-        [Signal]
-        public delegate void OnMouseEnteredEventHandler();
-
         [Export]
         public Texture2D ButtonTexture { get; set; }
 
+        #region Local Members
         private Sprite2D _buttonSprite;
         private Area2D _buttonArea;
         private CollisionShape2D _buttonCollisionShape;
+        #endregion
 
         // Called when the node enters the scene tree for the first time.
         public override void _Ready()
@@ -34,11 +33,13 @@ namespace LobsterHead
         {
             _buttonArea.InputEvent += OnClick;
             _buttonArea.MouseEntered += OnMouseEntered;
+            _buttonArea.MouseExited += OnMouseExited;
         }
         public override void _ExitTree()
         {
             _buttonArea.InputEvent -= OnClick;
             _buttonArea.MouseEntered -= OnMouseEntered;
+            _buttonArea.MouseExited -= OnMouseExited;
         }
         private void OnClick(Node _, InputEvent @event, long __)
         {
@@ -49,11 +50,15 @@ namespace LobsterHead
         }
         private void OnMouseEntered()
         {
-            EmitSignal("OnMouseEntered");
+            // Do nothing for now.
         }
-
+        private void OnMouseExited()
+        {
+            // Do nothing for now.
+        }
         #endregion
 
+        #region Instantiation
         private bool Instatiate()
         {
             _buttonSprite = GetNode<Sprite2D>("ButtonSprite");
@@ -70,5 +75,6 @@ namespace LobsterHead
 
             return true;
         }
+        #endregion
     }
 }
