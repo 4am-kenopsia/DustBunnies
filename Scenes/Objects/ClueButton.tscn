@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cdvu7bu7jj6ha"]
 
-[ext_resource type="Script" path="res://Scripts/Objects/ObjectButton.cs" id="1_kjrpe"]
+[ext_resource type="Script" uid="uid://bcw6v2f87hg5w" path="res://Scripts/Objects/ClueButton.cs" id="1_kjrpe"]
 [ext_resource type="Texture2D" uid="uid://cr3qgbuv0qfvb" path="res://Assets/Art/icon.svg" id="2_8uhn4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnnl0"]
