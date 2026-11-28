@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClueItem" format=3 uid="uid://dqxkg6ndiu435"]
+
+[ext_resource type="Texture2D" uid="uid://cr3qgbuv0qfvb" path="res://Assets/Art/icon.svg" id="1_5gqc5"]
+[ext_resource type="Script" uid="uid://t7aqvk07lqx5" path="res://Scripts/ClueItem.cs" id="2_w8wv2"]
+
+[resource]
+script = ExtResource("2_w8wv2")
+Id = 1
+Name = "A Lobster"
+Desc = "It's a lobster. Wet and.. and stuff idk bruh."
+Icon = ExtResource("1_5gqc5")
+metadata/_custom_type_script = "uid://t7aqvk07lqx5"
