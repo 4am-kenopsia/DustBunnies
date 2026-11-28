@@ -78,6 +78,8 @@ namespace LobsterHead
                 Size = new Vector2(ButtonTexture.GetSize().X, ButtonTexture.GetSize().Y)
             };
 
+            _buttonCollisionShape.Position = _buttonSprite.Position;
+
             return true;
         }
         #endregion
