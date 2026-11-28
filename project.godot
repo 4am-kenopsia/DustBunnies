@@ -11,8 +11,12 @@ config_version=5
 [application]
 
 config/name="DustBunnies"
-config/features=PackedStringArray("4.7", "Mobile")
+config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://Assets/Art/icon.svg"
+
+[autoload]
+
+GlobalScript="*uid://bds0uombqvdfl"
 
 [display]
 
