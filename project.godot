@@ -22,6 +22,7 @@ GlobalScript="*uid://bds0uombqvdfl"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [dotnet]
 
@@ -35,3 +36,4 @@ project/assembly_name="DustBunnies"
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vsync/vsync_mode=1

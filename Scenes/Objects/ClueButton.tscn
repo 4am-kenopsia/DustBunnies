@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cdvu7bu7jj6ha"]
+
+[ext_resource type="Script" path="res://Scripts/Objects/ObjectButton.cs" id="1_kjrpe"]
+[ext_resource type="Texture2D" uid="uid://cr3qgbuv0qfvb" path="res://Assets/Art/icon.svg" id="2_8uhn4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnnl0"]
+size = Vector2(123, 111)
+
+[node name="ClueButton" type="Node2D" unique_id=306800579]
+script = ExtResource("1_kjrpe")
+
+[node name="ButtonSprite" type="Sprite2D" parent="." unique_id=1093543671]
+texture = ExtResource("2_8uhn4")
+
+[node name="ButtonArea" type="Area2D" parent="." unique_id=197324228]
+
+[node name="ButtonCollision" type="CollisionShape2D" parent="ButtonArea" unique_id=655386642]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_nnnl0")
