@@ -1,0 +1,27 @@
+{
+	"convo": [
+		{
+			"speaker": "big john",
+			"portrait": "res://Assets/Art/icon.svg",
+			"text": "I AM BIG JOHN I AM LOBSTERHEAD!!!!!!!"
+		},
+		{
+			"speaker": "little john",
+			"portrait": "res://Assets/Art/lobster.jpg",
+			"text": "I AM little JOHN I AM not LOBSTERHEAD???"
+		},
+		{
+			"speaker": "medium john",
+			"portrait": "res://Assets/Art/icon.svg",
+			"text": "I AM MeDiUm JOHN I AM gay"
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "*you poop ur pants*"
+		}
+	],
+	"end": {
+		"end_type": "scene"
+	}
+}
