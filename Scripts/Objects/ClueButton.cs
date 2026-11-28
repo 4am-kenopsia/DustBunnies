@@ -73,6 +73,11 @@ namespace LobsterHead
 
             _buttonSprite.Texture = ButtonTexture;
 
+            _buttonCollisionShape.Shape = new RectangleShape2D
+            {
+                Size = new Vector2(ButtonTexture.GetSize().X, ButtonTexture.GetSize().Y)
+            };
+
             return true;
         }
         #endregion

@@ -7,7 +7,6 @@ namespace LobsterHead
     public partial class Background : Node2D
     {
         public bool IsMoving;
-        public bool IsLeftEdge;
 
         public Vector2 LeftPosition;
         public Vector2 RightPosition;
@@ -36,7 +35,6 @@ namespace LobsterHead
             _backgroundTexture = GetNode<Sprite2D>("BackgroundSprite");
 
 
-
             if (_buttonsRoot == null || _backgroundTexture == null)
             {
                 GD.PrintErr("BackgroundSprite.Instanitate: Failed to instantiate nodes");
@@ -48,16 +46,24 @@ namespace LobsterHead
         #endregion
 
         #region Background Management
-        public bool SetBackground(Texture2D texture)
+        public bool ChangeBackground(Texture2D texture, bool isLeftDefault)
         {
             if (texture == null)
             {
                 GD.PrintErr("BackgroundSprite.SetBackground: texture is null");
                 return false;
             }
+            if (texture == _backgroundTexture.Texture)
+            {
+                GD.PrintErr("BackgroundSprite.SetBackground: texture is the same as the current background");
+                return false;
+            }
+            ClearClueButtons();
+
             _backgroundTexture.Texture = texture;
-            SetPanPositions(Vector2.Zero, new Vector2(texture.GetSize().X * -1, 0));
-            CurrentPosition = _backgroundTexture.Position;
+            SetPanPositions(Vector2.Zero, new Vector2(texture.GetSize().X / 2 * -1, 0));
+            CurrentPosition = isLeftDefault ? LeftPosition : RightPosition;
+
             return true;
         }
         public bool SetPanPositions(Vector2 leftPosition, Vector2 rightPosition)
@@ -76,17 +82,16 @@ namespace LobsterHead
             }
             IsMoving = true;
 
-            Vector2 targetPosition = IsLeftEdge ? LeftPosition : RightPosition;
+            Vector2 targetPosition = CurrentPosition == LeftPosition ? LeftPosition : RightPosition;
 
             Tween tween = CreateTween();
             tween.TweenProperty(_backgroundTexture, "position", targetPosition, 1.0f)
-                .SetTrans(Tween.TransitionType.Sine)
-                .SetEase(Tween.EaseType.InOut);
+                .SetTrans(Tween.TransitionType.Linear);
+                //.SetEase(Tween.EaseType.InOut);
 
             await ToSignal(tween, "finished");
+            CurrentPosition = targetPosition;
             IsMoving = false;
-
-            //IsLeftEdge =
         }
         #endregion
 
