@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cyuvn7kdaj71y"]
+
+[ext_resource type="Script" uid="uid://ckl8iohm46gsg" path="res://SceneRootFuck.cs" id="1_qqwio"]
+[ext_resource type="Resource" uid="uid://bm1vs06kmenbi" path="res://Dialogue/scene1_intro.tres" id="2_pve44"]
+[ext_resource type="PackedScene" uid="uid://l2xchij48m5r" path="res://Scenes/Objects/DialogueReaderUGLY.tscn" id="2_v621c"]
+[ext_resource type="Texture2D" uid="uid://dxs8etcixci3p" path="res://Assets/Art/lobster-playground-2.jpg" id="3_pve44"]
+[ext_resource type="Texture2D" uid="uid://dt1831pod7v80" path="res://Assets/Art/lobster-playground-1.jpg" id="4_7kx17"]
+[ext_resource type="PackedScene" uid="uid://vdw56vnvu66d" path="res://Scenes/Objects/BackgroundRoot.tscn" id="4_b3uc2"]
+[ext_resource type="PackedScene" uid="uid://cdvu7bu7jj6ha" path="res://Scenes/Objects/ClueButton.tscn" id="7_7kx17"]
+[ext_resource type="Resource" uid="uid://bb1nntx40v8cv" path="res://Dialogue/scene1_baby_shrimp.tres" id="8_qjifr"]
+
+[node name="SceneRootFUCK" type="Node" unique_id=1309557774 node_paths=PackedStringArray("_dr", "_bg", "_pan_left", "_pan_right", "_left_clues", "_right_clues")]
+script = ExtResource("1_qqwio")
+_dr = NodePath("ControlBase/VBoxContainer/DUrruurruu")
+_intro_scene = ExtResource("2_pve44")
+_bg = NodePath("ControlBase/BackgroundRoot")
+_bg_left = ExtResource("3_pve44")
+_bg_right = ExtResource("4_7kx17")
+_pan_left = NodePath("ControlBase/VBoxContainer/PanButtonsNew/PanLeft")
+_pan_right = NodePath("ControlBase/VBoxContainer/PanButtonsNew/PanRight")
+_left_clues = NodePath("LeftClues")
+_right_clues = NodePath("RightClues")
+
+[node name="ControlBase" type="Control" parent="." unique_id=1928494112]
+z_index = -8
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="BackgroundRoot" parent="ControlBase" unique_id=1010210599 instance=ExtResource("4_b3uc2")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ControlBase" unique_id=384601457]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanButtonsNew" type="HBoxContainer" parent="ControlBase/VBoxContainer" unique_id=1869855009]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="PanLeft" type="Button" parent="ControlBase/VBoxContainer/PanButtonsNew" unique_id=254409983]
+layout_mode = 2
+text = "PAN LEFT"
+
+[node name="PanRight" type="Button" parent="ControlBase/VBoxContainer/PanButtonsNew" unique_id=1173866841]
+layout_mode = 2
+text = "PAN RIGHT"
+
+[node name="DUrruurruu" parent="ControlBase/VBoxContainer" unique_id=1145588755 instance=ExtResource("2_v621c")]
+layout_mode = 2
+
+[node name="LeftClues" type="Node2D" parent="." unique_id=1390143346]
+
+[node name="BabyShrimp" parent="LeftClues" unique_id=306800579 instance=ExtResource("7_7kx17")]
+modulate = Color(1, 1, 1, 0.4627451)
+position = Vector2(990, 318)
+LinkedScene = ExtResource("8_qjifr")
+
+[node name="RightClues" type="Node2D" parent="." unique_id=828110240]
+
+[node name="BabyShrimp" parent="RightClues" unique_id=1820847374 instance=ExtResource("7_7kx17")]
+modulate = Color(1, 1, 1, 0.4627451)
+position = Vector2(988, 134)
+LinkedScene = ExtResource("8_qjifr")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryScene" format=3 uid="uid://bb1nntx40v8cv"]
+
+[ext_resource type="Script" uid="uid://bqc2k5ed8quy7" path="res://Scripts/Objects/StoryScene.cs" id="1_staky"]
+[ext_resource type="JSON" path="res://Dialogue/scene1_baby_shrimp.json" id="1_trkjm"]
+
+[resource]
+script = ExtResource("1_staky")
+SceneName = "Baby Shrimp"
+InitialDialogue = ExtResource("1_trkjm")
+ClueItem = null
+DialogueOptions = null
+metadata/_custom_type_script = "uid://bqc2k5ed8quy7"

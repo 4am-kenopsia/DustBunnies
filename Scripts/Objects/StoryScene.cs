@@ -8,15 +8,15 @@ namespace LobsterHead
     {
         [Export]
         public string SceneName { get; set; } = sceneName;
-
+        
         [Export]
         public Json InitialDialogue { get; set; } = initialDialogue;
-
-        [Export]
-        public string SceneBackground { get; set; } = sceneBackground;
-
-        [Export]
-        public bool IsLeftDefault { get; set; } = isLeftDefault;
+        
+        // [Export]
+        // public string SceneBackground { get; set; } = sceneBackground;
+        //
+        // [Export]
+        // public bool IsLeftDefault { get; set; } = isLeftDefault;
 
         [Export]
         public Variant ClueItem { get; set; } = clueItem;

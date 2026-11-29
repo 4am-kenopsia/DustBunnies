@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace LobsterHead
 {
-    public partial class Background : Node2D
+    public partial class SceneBackground : Control
     {
         public bool IsMoving;
 
@@ -14,8 +14,8 @@ namespace LobsterHead
         public Vector2 DefaultPosition { get; set; }
 
         // Root node for where buttons will be added as children.
-        private Node2D _buttonsRoot;
-        private Sprite2D _backgroundTexture;
+        [Export] private Node2D _buttonsRoot;
+        [Export] private TextureRect _backgroundTexture;
 
         // Called when the node enters the scene tree for the first time.
         public override void _Ready()
@@ -31,8 +31,8 @@ namespace LobsterHead
         #region Instantiation
         private bool Instanitate()
         {
-            _buttonsRoot = GetNode<Node2D>("BackgroundSprite/ButtonsRoot");
-            _backgroundTexture = GetNode<Sprite2D>("BackgroundSprite");
+            // _buttonsRoot = GetNode<Node2D>("BackgroundSprite/ButtonsRoot");
+            // _backgroundTexture = GetNode<Sprite2D>("BackgroundSprite");
 
 
             if (_buttonsRoot == null || _backgroundTexture == null)
@@ -46,7 +46,7 @@ namespace LobsterHead
         #endregion
 
         #region Background Management
-        public bool ChangeBackground(Texture2D texture, bool isLeftDefault)
+        public bool ChangeBackground(Texture2D texture, bool isLeftDefault = true)
         {
             if (texture == null)
             {
@@ -123,7 +123,7 @@ namespace LobsterHead
                     ButtonTexture = texture,
                     Visible = true
                 };
-            button.OnPressed += () => onPressed();
+            // button.OnPressed += () => onPressed();
 
             _buttonsRoot.AddChild(button);
 

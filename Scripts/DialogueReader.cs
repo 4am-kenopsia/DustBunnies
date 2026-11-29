@@ -17,11 +17,11 @@ public partial class DialogueReader : Control
 	[Export] public Button _nextButton;
 	
 	private int _dialogueStep = 0;
+	public bool DialogueOngoing = false;
 
 	// Data
 	private Dictionary<Variant, Variant> _data;
 	private Array<Dictionary<Variant, string>> _dialogue;
-	private Dictionary<Variant, string> _end;
 
 	#region Enter/ExitTree
 
@@ -45,12 +45,12 @@ public partial class DialogueReader : Control
 	
 	public bool StartDialogue(Json json)
 	{
+		DialogueOngoing = true;
 		if (json == null) return false;
 		_json = json;
 		
 		_data = _json.Data.AsGodotDictionary<Variant, Variant>();
 		_dialogue = _data["convo"].AsGodotArray<Dictionary<Variant, string>>();
-		_end = _data["end"].AsGodotDictionary<Variant, string>();
 
 		_dialogueStep = 0;
 		_SetDialogue(0);
@@ -61,10 +61,13 @@ public partial class DialogueReader : Control
 	
 	private bool _NextDialogue()
 	{
+		if (!DialogueOngoing) return false;
 		if (_dialogueStep < 0) _dialogueStep = 0;
 
-		if (_dialogueStep > _dialogue.Count)
+		if (_dialogueStep >= _dialogue.Count - 1)
 		{
+			DialogueOngoing = false;
+			GD.Print($"Dialogue eneded");
 			EmitSignalDialogueEnded();
 		}
 		else
