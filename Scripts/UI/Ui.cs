@@ -55,6 +55,7 @@ namespace LobsterHead
         }
         #endregion
 
+
         #region Button Callbacks
         private void PanButtonPressed()
         {
@@ -74,5 +75,10 @@ namespace LobsterHead
             EmitSignal(SignalName.OnPawsButtonPressed);
         }
         #endregion
+
+        public void ToggleVisibility()
+        {
+            Visible = !Visible;
+        }
     }
 }

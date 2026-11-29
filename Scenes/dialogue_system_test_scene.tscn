@@ -2,48 +2,137 @@
 
 [ext_resource type="Script" uid="uid://wbq6dx3fx28t" path="res://Scripts/DialogueReader.cs" id="1_twhs4"]
 [ext_resource type="JSON" path="res://Dialogue/dialogue1.json" id="2_yxlrt"]
+[ext_resource type="Texture2D" uid="uid://bqiq075pfnbin" path="res://Assets/Art/Textbox/textbox.png" id="3_mwwlq"]
+[ext_resource type="FontFile" uid="uid://dmve488rnk37c" path="res://Assets/Fonts/Syne_Mono/SyneMono-Regular.ttf" id="4_8nd1a"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nnnl0"]
+font = ExtResource("4_8nd1a")
+font_size = 26
+font_color = Color(0.92863166, 0.91821826, 0.46844423, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_twhs4"]
-font_color = Color(1, 0, 1, 1)
+font = ExtResource("4_8nd1a")
+font_size = 13
 
-[node name="DialogueSystemTestScene" type="Node2D" unique_id=1637735015]
-
-[node name="Control" type="Control" parent="." unique_id=1454967117 node_paths=PackedStringArray("_portrait", "_nameTag", "_speechBox", "_nextButton")]
+[node name="Control" type="Control" unique_id=1454967117 node_paths=PackedStringArray("_portrait", "_nameTag", "_speechBox", "_nextButton")]
 custom_minimum_size = Vector2(600, 400)
 layout_mode = 3
-anchors_preset = 0
-offset_right = 600.0
-offset_bottom = 400.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_twhs4")
 _json = ExtResource("2_yxlrt")
-_portrait = NodePath("VBoxContainer/Portrait")
-_nameTag = NodePath("VBoxContainer/NameTag")
-_speechBox = NodePath("VBoxContainer/SpeechBox")
-_nextButton = NodePath("VBoxContainer/HBoxContainer/NextButton")
+_portrait = NodePath("VBoxContainer/Control/HBoxContainer/Control2/Portrait")
+_nameTag = NodePath("VBoxContainer/Control/HBoxContainer/VBoxContainer/NameTag")
+_speechBox = NodePath("VBoxContainer/Control/HBoxContainer/VBoxContainer/SpeechBox")
+_nextButton = NodePath("VBoxContainer/Control/HBoxContainer/Control/NextButton")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=48677247]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=48677247]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=998578053]
+[node name="Control2" type="Control" parent="VBoxContainer" unique_id=1276028240]
 layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
 
-[node name="NextButton" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=390188280]
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1457721472]
 layout_mode = 2
-text = "NEXT"
+size_flags_vertical = 3
 
-[node name="Portrait" type="TextureRect" parent="Control/VBoxContainer" unique_id=291976829]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Control" unique_id=1750917142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_mwwlq")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control" unique_id=998578053]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control3" type="Control" parent="VBoxContainer/Control/HBoxContainer" unique_id=1686199925]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="Control2" type="Control" parent="VBoxContainer/Control/HBoxContainer" unique_id=1744710636]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="VBoxContainer/Control/HBoxContainer/Control2" unique_id=291976829]
 custom_maximum_size = Vector2(128, 128)
 clip_contents = true
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="NameTag" type="Label" parent="Control/VBoxContainer" unique_id=455730954]
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Control/HBoxContainer/Control2/Portrait" unique_id=1976992367]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.54901963, 0.54901963, 0.54901963, 0.3254902)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/HBoxContainer" unique_id=1405141422]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 6.03
+
+[node name="Control" type="Control" parent="VBoxContainer/Control/HBoxContainer/VBoxContainer" unique_id=1764424654]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NameTag" type="Label" parent="VBoxContainer/Control/HBoxContainer/VBoxContainer" unique_id=455730954]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 2
 text = "NAMETAG"
-label_settings = SubResource("LabelSettings_twhs4")
+label_settings = SubResource("LabelSettings_nnnl0")
 
-[node name="SpeechBox" type="Label" parent="Control/VBoxContainer" unique_id=54314117]
+[node name="SpeechBox" type="Label" parent="VBoxContainer/Control/HBoxContainer/VBoxContainer" unique_id=54314117]
 layout_mode = 2
-text = "SPEECHBOX"
+size_flags_vertical = 3
+size_flags_stretch_ratio = 7.18
+text = "YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA YADA "
 label_settings = SubResource("LabelSettings_twhs4")
+autowrap_mode = 2
+
+[node name="Control2" type="Control" parent="VBoxContainer/Control/HBoxContainer/VBoxContainer" unique_id=1630556633]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="VBoxContainer/Control/HBoxContainer" unique_id=33011979]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextButton" type="Button" parent="VBoxContainer/Control/HBoxContainer/Control" unique_id=390188280]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 52
+text = "->"
+flat = true

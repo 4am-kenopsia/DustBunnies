@@ -1,5 +1,25 @@
 [gd_scene format=3 uid="uid://h0wvovwax6eu"]
 
+[ext_resource type="Script" uid="uid://ib87lbccjq5p" path="res://Scripts/Game/Menu.cs" id="1_bf515"]
+[ext_resource type="Shader" uid="uid://dkxhyrqbwkh8e" path="res://Assets/Shaders/Blur.gdshader" id="1_oam74"]
+[ext_resource type="Texture2D" uid="uid://b1d5y2fdgq28l" path="res://Assets/Art/lobster.jpg" id="2_3h3w3"]
+[ext_resource type="Texture2D" uid="uid://dc3nalutwf0h0" path="res://Assets/Art/Buttons/button-base.png" id="3_k1cjp"]
+[ext_resource type="FontFile" uid="uid://ctniubrbeqocv" path="res://Assets/Fonts/matchbox/MATCHBOX.TTF" id="4_clv0g"]
+[ext_resource type="LabelSettings" uid="uid://dtt7y6t7rcnd5" path="res://Resources/LabelSettings/TitleButtons.tres" id="5_clv0g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oam74"]
+shader = ExtResource("1_oam74")
+shader_parameter/blur_size = Vector2(0.5, 0.5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bf515"]
+font = ExtResource("4_clv0g")
+font_size = 90
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 42
+shadow_color = Color(0, 0, 0, 0.16862746)
+shadow_offset = Vector2(6.285, 6.115)
+
 [node name="Menu" type="Control" unique_id=1843422837]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +27,167 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_bf515")
+
+[node name="Lobster" type="Sprite2D" parent="." unique_id=381401697]
+position = Vector2(641.5, 362.99997)
+scale = Vector2(1.0023438, 0.84407973)
+texture = ExtResource("2_3h3w3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=909359161]
+material = SubResource("ShaderMaterial_oam74")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=357153993]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1406697507]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=1859267696]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Title" unique_id=474223788]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LOBSTERHEAD"
+label_settings = SubResource("LabelSettings_bf515")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control2" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=505253192]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Control2" unique_id=1032700097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer/Control2/VBoxContainer" unique_id=457493678]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer/Control2/VBoxContainer/Control" unique_id=1178289778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/VBoxContainer/Control2/VBoxContainer/Control/MarginContainer" unique_id=945349629]
+layout_mode = 2
+texture_normal = ExtResource("3_k1cjp")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Control2/VBoxContainer/Control/MarginContainer/TextureButton" unique_id=2114052773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TO GAME !"
+label_settings = ExtResource("5_clv0g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control2" type="Control" parent="HBoxContainer/VBoxContainer/Control2/VBoxContainer" unique_id=592360890]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer/Control2/VBoxContainer/Control2" unique_id=929418201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/VBoxContainer/Control2/VBoxContainer/Control2/MarginContainer" unique_id=63745461]
+layout_mode = 2
+texture_normal = ExtResource("3_k1cjp")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Control2/VBoxContainer/Control2/MarginContainer/TextureButton" unique_id=1991019234]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "EXIT"
+label_settings = ExtResource("5_clv0g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control3" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=914221878]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=612859068]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer2" unique_id=1735830529]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="HBoxContainer/VBoxContainer2" unique_id=2057688776]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Control2" unique_id=295256842]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control2" type="Control" parent="HBoxContainer/VBoxContainer2/Control2/HBoxContainer" unique_id=2096260826]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/Control2/HBoxContainer" unique_id=224450397]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/VBoxContainer2/Control2/HBoxContainer" unique_id=1116298706]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 5.0
+
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer2/Control2/HBoxContainer" unique_id=614397381]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control3" type="Control" parent="HBoxContainer/VBoxContainer2" unique_id=705115590]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
