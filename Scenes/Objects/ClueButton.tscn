@@ -6,8 +6,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnnl0"]
 size = Vector2(123, 111)
 
-[node name="ClueButton" type="Node2D" unique_id=306800579]
+[node name="ClueButton" type="Node2D" unique_id=306800579 node_paths=PackedStringArray("_buttonSprite", "_buttonArea", "_buttonCollisionShape")]
 script = ExtResource("1_kjrpe")
+ButtonTexture = ExtResource("2_8uhn4")
+_buttonSprite = NodePath("ButtonSprite")
+_buttonArea = NodePath("ButtonArea")
+_buttonCollisionShape = NodePath("ButtonArea/ButtonCollision")
 
 [node name="ButtonSprite" type="Sprite2D" parent="." unique_id=1093543671]
 texture = ExtResource("2_8uhn4")

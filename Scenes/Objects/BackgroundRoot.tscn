@@ -1,10 +1,33 @@
 [gd_scene format=3 uid="uid://vdw56vnvu66d"]
 
 [ext_resource type="Script" uid="uid://cjcnkfvlohrwe" path="res://Scripts/Objects/SceneBackground.cs" id="1_43tgx"]
+[ext_resource type="Texture2D" uid="uid://b1d5y2fdgq28l" path="res://Assets/Art/lobster.jpg" id="2_a4ger"]
+[ext_resource type="Texture2D" uid="uid://dt1831pod7v80" path="res://Assets/Art/lobster-playground-1.jpg" id="2_u1r4w"]
 
-[node name="BackgroundRoot" type="Node2D" unique_id=1010210599]
+[node name="BackgroundRoot" type="Control" unique_id=1950276077 node_paths=PackedStringArray("_buttonsRoot", "_backgroundTexture")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_43tgx")
+_buttonsRoot = NodePath("ButtonsRoot")
+_backgroundTexture = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1339640491]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_a4ger")
+expand_mode = 1
+
+[node name="ButtonsRoot" type="Node2D" parent="." unique_id=2050853024]
 
 [node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=1604424213]
-
-[node name="ButtonsRoot" type="Node2D" parent="BackgroundSprite" unique_id=2050853024]
+visible = false
+texture = ExtResource("2_u1r4w")

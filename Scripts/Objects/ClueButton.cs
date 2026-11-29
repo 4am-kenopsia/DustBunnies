@@ -6,15 +6,17 @@ namespace LobsterHead
     public partial class ClueButton : Node2D
     {
         [Signal]
-        public delegate void OnPressedEventHandler();
+        public delegate void OnPressedEventHandler(StoryScene scene);
 
         [Export]
         public Texture2D ButtonTexture { get; set; }
 
+        [Export] public StoryScene LinkedScene;
+
         #region Local Members
-        private Sprite2D _buttonSprite;
-        private Area2D _buttonArea;
-        private CollisionShape2D _buttonCollisionShape;
+        [Export] private Sprite2D _buttonSprite;
+        [Export] private Area2D _buttonArea;
+        [Export] private CollisionShape2D _buttonCollisionShape;
         #endregion
 
         // Called when the node enters the scene tree for the first time.
@@ -45,7 +47,8 @@ namespace LobsterHead
         {
             if (Input.IsActionJustPressed("Select"))
             {
-                EmitSignal(SignalName.OnPressed);
+                GD.Print("beep");
+                EmitSignalOnPressed(LinkedScene);
             }
         }
         private void OnMouseEntered()
@@ -61,9 +64,9 @@ namespace LobsterHead
         #region Instantiation
         private bool Instatiate()
         {
-            _buttonSprite = GetNode<Sprite2D>("ButtonSprite");
-            _buttonArea = GetNode<Area2D>("ButtonArea");
-            _buttonCollisionShape = GetNode<CollisionShape2D>("ButtonArea/CollisionShape2D");
+            // _buttonSprite = GetNode<Sprite2D>("ButtonSprite");
+            // _buttonArea = GetNode<Area2D>("ButtonArea");
+            // _buttonCollisionShape = GetNode<CollisionShape2D>("ButtonArea/CollisionShape2D");
 
             if (_buttonSprite == null || _buttonArea == null || _buttonCollisionShape == null)
             {

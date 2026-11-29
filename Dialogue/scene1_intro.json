@@ -1,0 +1,45 @@
+{
+	"id": 3,
+	"convo": [
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "Uhhh…"
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "Where am I?"
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "It’s pretty nice. It’s been a long time since I had the time to relax in a park…"
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "Wait, don’t tell me this is one of those overplayed amnesia scenarios."
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "…"
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "Okay well I’m thinking real hard and I can’t remember who I am after all. There’s just bits and bobs."
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "This sucks."
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "Maybe I’ll remember who I am if I look around this place."
+		}
+	]
+}

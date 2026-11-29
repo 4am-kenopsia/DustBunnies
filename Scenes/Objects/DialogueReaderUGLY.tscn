@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://l2xchij48m5r"]
+
+[ext_resource type="Script" uid="uid://wbq6dx3fx28t" path="res://Scripts/DialogueReader.cs" id="1_ervcg"]
+[ext_resource type="JSON" path="res://Dialogue/dialogue1.json" id="2_fkn81"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_twhs4"]
+font_color = Color(1, 0, 1, 1)
+
+[node name="DUrruurruu" type="Control" unique_id=1145588755 node_paths=PackedStringArray("_portrait", "_nameTag", "_speechBox", "_nextButton")]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 400.0
+mouse_filter = 1
+script = ExtResource("1_ervcg")
+_json = ExtResource("2_fkn81")
+_portrait = NodePath("VBoxContainer/Portrait")
+_nameTag = NodePath("VBoxContainer/NameTag")
+_speechBox = NodePath("VBoxContainer/SpeechBox")
+_nextButton = NodePath("VBoxContainer/HBoxContainer/NextButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1211179635]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1465342641]
+layout_mode = 2
+
+[node name="NextButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1312395597]
+layout_mode = 2
+text = "NEXT"
+
+[node name="Portrait" type="TextureRect" parent="VBoxContainer" unique_id=1042274811]
+custom_maximum_size = Vector2(128, 128)
+clip_contents = true
+layout_mode = 2
+
+[node name="NameTag" type="Label" parent="VBoxContainer" unique_id=1882849815]
+layout_mode = 2
+text = "NAMETAG"
+label_settings = SubResource("LabelSettings_twhs4")
+
+[node name="SpeechBox" type="Label" parent="VBoxContainer" unique_id=1791965117]
+layout_mode = 2
+text = "SPEECHBOX"
+label_settings = SubResource("LabelSettings_twhs4")

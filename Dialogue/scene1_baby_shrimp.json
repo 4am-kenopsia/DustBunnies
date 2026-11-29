@@ -1,0 +1,60 @@
+{
+	"id": 7,
+	"convo": [
+		{
+			"speaker": "baby shrimp",
+			"portrait": "res://Assets/Art/ball_shrimp.png",
+			"text": "Hello mister!"
+		},
+		{
+			"speaker": "baby shrimp",
+			"portrait": "res://Assets/Art/car_shrimp.png",
+			"text": "Hello!"
+		},
+		{
+			"speaker": "baby shrimp",
+			"portrait": "res://Assets/Art/jollyhat_shrimp.png",
+			"text": "Hi!"
+		},
+		{
+			"speaker": "baby shrimp",
+			"portrait": "res://Assets/Art/gacha_shrimp.png",
+			"text": "(My mom told me not to talk to strangers!)"
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "Hello little guys. What’s up?"
+		},
+		{
+			"speaker": "baby shrimp",
+			"portrait": "res://Assets/Art/jollyhat_shrimp.png",
+			"text": "We saw a strange person!"
+		},
+		{
+			"speaker": "baby shrimp",
+			"portrait": "res://Assets/Art/car_shrimp.png",
+			"text": "Yeah, they had a big net!"
+		},
+		{
+			"speaker": "baby shrimp",
+			"portrait": "res://Assets/Art/ball_shrimp.png",
+			"text": "You should be careful not to get caught, mister!"
+		},
+		{
+			"speaker": "baby shrimp",
+			"portrait": "res://Assets/Art/gacha_shrimp.png",
+			"text": "(Go away!)"
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "A net? You little shrimps better be careful then."
+		},
+		{
+			"speaker": "player",
+			"portrait": "",
+			"text": "(I guess I’m a strange person too.)"
+		}
+	]
+}
